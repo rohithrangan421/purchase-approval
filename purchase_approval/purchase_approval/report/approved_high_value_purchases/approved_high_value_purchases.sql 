@@ -1,0 +1,13 @@
+SELECT
+    name as "PAR Name:Link/Purchase Approval Request:150",
+    requester as "Requester:Link/User:150",
+    total_amount as "Total Amount:Currency:120",
+    approved_by as "Approved By:Link/User:150",
+    approved_date as "Approved Date:Date:100"
+FROM
+    `tabPurchase Approval Request`
+WHERE
+    status = 'Approved'
+    AND total_amount >= %(min_amount)s
+ORDER BY
+    total_amount DESC

@@ -247,3 +247,9 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+after_install = "purchase_approval.install.after_install"
+
+# Export Custom Fields/DocTypes automatically
+fixtures = [
+    {"dt": "Custom Role", "filters": [["name", "in", ["Purchase Manager"]]]}
+]
